@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ojos en el cielo — Uso de drones y fallos del sistema en la búsqueda de personas. Módulo 1508. 2º Grado Medio Emergencias y Protección Civil.">
+  <meta name="author" content="Cristina Gómez Montilla">
+  <meta name="keywords" content="drones, emergencias, búsqueda y rescate, IA, protección civil, FP, módulo 1508">
+  <meta name="DC.title" content="Ojos en el cielo">
+  <meta name="DC.creator" content="Cristina Gómez Montilla">
+  <meta name="DC.subject" content="Supervisión de la intervención en operaciones de salvamento y rescate">
+  <meta name="DC.description" content="Situación de aprendizaje para el Módulo 1508 del Grado Medio de Emergencias y Protección Civil">
+  <meta name="DC.date" content="2025-2026">
+  <meta name="DC.rights" content="CC BY-SA 4.0">
+  <title>Ojos en el cielo — Módulo 1508</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1a3a5c;
+      --primary-light: #2563a8;
+      --accent: #e85d04;
+      --accent-light: #f48c06;
+      --success: #2d6a4f;
+      --surface: #f5f3ef;
+      --surface-2: #eae7e1;
+      --white: #ffffff;
+      --text: #1c1917;
+      --text-muted: #6b6560;
+      --border: #d4cfc8;
+      --nav-w: 280px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--surface);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ── */
+    #sidebar {
+      width: var(--nav-w);
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      overflow-y: auto;
+      z-index: 100;
+      transition: transform .3s ease;
+    }
+
+    .sidebar-header {
+      padding: 24px 20px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .sidebar-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.55);
+      margin-bottom: 6px;
+    }
+
+    .sidebar-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #fff;
+    }
+
+    .sidebar-sub {
+      font-size: 12px;
+      color: rgba(255,255,255,.5);
+      margin-top: 4px;
+    }
+
+    nav ul { list-style: none; padding: 12px 0; }
+
+    nav li a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: rgba(255,255,255,.75);
+      text-decoration: none;
+      border-left: 3px solid transparent;
+      transition: all .18s ease;
+    }
+
+    nav li a:hover, nav li a.active {
+      color: #fff;
+      background: rgba(255,255,255,.08);
+      border-left-color: var(--accent);
+    }
+
+    nav li.section-label {
+      padding: 14px 20px 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.35);
+    }
+
+    nav li.subsection a {
+      padding-left: 38px;
+      font-size: 13px;
+    }
+
+    .nav-icon { font-size: 16px; flex-shrink: 0; }
+
+    /* ── MAIN ── */
+    #main {
+      margin-left: var(--nav-w);
+      flex: 1;
+      min-height: 100vh;
+    }
+
+    /* ── PAGES ── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #0f2540 60%, #1a1a2e 100%);
+      color: #fff;
+      padding: 80px 60px 70px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -80px;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,93,4,.18) 0%, transparent 70%);
+    }
+
+    .hero::after {
+      content: '🚁';
+      position: absolute;
+      bottom: 30px; right: 60px;
+      font-size: 120px;
+      opacity: .08;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(42px, 6vw, 72px);
+      font-weight: 800;
+      line-height: 1.0;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span { color: var(--accent-light); }
+
+    .hero-desc {
+      font-size: 17px;
+      line-height: 1.6;
+      color: rgba(255,255,255,.8);
+      max-width: 560px;
+      margin-bottom: 36px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .hero-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.15);
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: rgba(255,255,255,.85);
+    }
+
+    /* ── CONTENT AREA ── */
+    .content { padding: 48px 60px; max-width: 900px; }
+
+    .content h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid var(--accent);
+      display: inline-block;
+    }
+
+    .content h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 32px 0 12px;
+    }
+
+    .content p { font-size: 15.5px; line-height: 1.75; margin-bottom: 16px; color: #2c2825; }
+
+    .content ul, .content ol {
+      padding-left: 24px;
+      margin-bottom: 16px;
+    }
+
+    .content li { font-size: 15px; line-height: 1.7; margin-bottom: 6px; }
+
+    .lead {
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      font-style: italic;
+      border-left: 4px solid var(--accent);
+      padding-left: 20px;
+      margin-bottom: 28px;
+    }
+
+    /* ── CARDS ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      border-top: 4px solid var(--primary-light);
+    }
+
+    .card.accent { border-top-color: var(--accent); }
+    .card.success { border-top-color: var(--success); }
+
+    .card-icon { font-size: 28px; margin-bottom: 10px; }
+    .card h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--text-muted); margin: 0; }
+
+    /* ── INFO BOX ── */
+    .info-box {
+      background: #dbeafe;
+      border: 1px solid #93c5fd;
+      border-left: 5px solid var(--primary-light);
+      border-radius: 6px;
+      padding: 18px 22px;
+      margin: 20px 0;
+    }
+
+    .info-box.warning {
+      background: #fef3c7;
+      border-color: #fcd34d;
+      border-left-color: var(--accent);
+    }
+
+    .info-box.success {
+      background: #d1fae5;
+      border-color: #6ee7b7;
+      border-left-color: var(--success);
+    }
+
+    .info-box strong { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .05em; }
+    .info-box p { margin: 0; font-size: 14.5px; }
+
+    /* ── TASK CARDS ── */
+    .task-list { display: flex; flex-direction: column; gap: 16px; margin: 24px 0; }
+
+    .task-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .task-num {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px; font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .task-body h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .task-body p { font-size: 14px; color: var(--text-muted); margin-bottom: 10px; line-height: 1.6; }
+
+    .task-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 99px;
+      letter-spacing: .02em;
+    }
+
+    .pill-blue { background: #dbeafe; color: #1e40af; }
+    .pill-orange { background: #ffedd5; color: #9a3412; }
+    .pill-green { background: #dcfce7; color: #166534; }
+    .pill-gray { background: #f3f4f6; color: #374151; }
+    .pill-purple { background: #ede9fe; color: #5b21b6; }
+
+    /* ── TABLE ── */
+    .table-wrap { overflow-x: auto; margin: 20px 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    }
+
+    th {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 14px;
+      text-align: left;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #fafaf9; }
+    td strong { color: var(--primary); }
+
+    /* ── RUBRIC ── */
+    .rubric-table th:first-child { width: 22%; }
+    .rubric-table .ex { background: #d1fae5; color: #065f46; font-weight: 600; }
+    .rubric-table .bien { background: #dbeafe; color: #1e3a8a; }
+    .rubric-table .suf { background: #fef3c7; color: #92400e; }
+    .rubric-table .ins { background: #fee2e2; color: #991b1b; }
+
+    /* ── CHECKLIST ── */
+    .checklist { list-style: none; padding: 0; margin: 16px 0; }
+    .checklist li {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 14px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    .checklist li .check-box {
+      width: 20px; height: 20px;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── TIMELINE EMBED ── */
+    .timeline-frame {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 20px 0;
+      background: var(--white);
+    }
+
+    /* ── CREDITS ── */
+    .credits-box {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 10px;
+      padding: 36px;
+      margin-top: 32px;
+    }
+
+    .credits-box h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 26px; color: #fff; margin-bottom: 20px; }
+    .credits-box p { color: rgba(255,255,255,.8); font-size: 14.5px; margin-bottom: 10px; }
+    .credits-box a { color: var(--accent-light); }
+
+    .license-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      color: #fff;
+      margin-top: 12px;
+      text-decoration: none;
+    }
+
+    .download-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      padding: 11px 22px;
+      border-radius: 5px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      margin-top: 16px;
+      transition: background .2s;
+    }
+    .download-btn:hover { background: #c4480a; }
+
+    /* ── DUA BOX ── */
+    .dua-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0; }
+    .dua-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      text-align: center;
+    }
+    .dua-card .dua-icon { font-size: 32px; margin-bottom: 8px; }
+    .dua-card h5 { font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    .dua-card p { font-size: 12.5px; color: var(--text-muted); margin: 0; }
+
+    /* ── MOBILE ── */
+    #menu-toggle {
+      display: none;
+      position: fixed;
+      top: 14px; left: 14px;
+      z-index: 200;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      #menu-toggle { display: block; }
+      #sidebar { transform: translateX(-100%); }
+      #sidebar.open { transform: translateX(0); }
+      #main { margin-left: 0; }
+      .hero { padding: 60px 24px 50px; }
+      .content { padding: 32px 24px; }
+      .dua-grid { grid-template-columns: 1fr; }
+      .table-wrap { font-size: 13px; }
+    }
+
+    /* ── SCROLL FADE IN ── */
+    .fade-in { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<button id="menu-toggle" onclick="toggleSidebar()" aria-label="Abrir menú">☰</button>
+
+<!-- SIDEBAR -->
+<aside id="sidebar" role="navigation" aria-label="Navegación principal">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">Módulo 1508 · FP Emergencias</div>
+    <div class="sidebar-title">🚁 Ojos en el cielo</div>
+    <div class="sidebar-sub">Cristina Gómez Montilla · 2025-26</div>
+  </div>
+
+  <nav aria-label="Secciones del recurso">
+    <ul>
+      <li class="section-label">Inicio</li>
+      <li><a href="#" class="active" onclick="showPage('portada', this)"><span class="nav-icon">🏠</span> Presentación</a></li>
+
+      <li class="section-label">Alumnado</li>
+      <li><a href="#" onclick="showPage('alumnado-intro', this)"><span class="nav-icon">🎯</span> El proyecto</a></li>
+      <li><a href="#" onclick="showPage('alumnado-privacidad', this)"><span class="nav-icon">🔐</span> Privacidad y derechos digitales</a></li>
+      <li><a href="#" onclick="showPage('alumnado-producto', this)"><span class="nav-icon">📦</span> Tu producto final</a></li>
+
+      <li class="section-label">Contenidos</li>
+      <li><a href="#" onclick="showPage('curacion', this)"><span class="nav-icon">🗂️</span> Recursos seleccionados</a></li>
+      <li><a href="#" onclick="showPage('timeline', this)"><span class="nav-icon">📅</span> Línea temporal</a></li>
+
+      <li class="section-label">Evaluación</li>
+      <li><a href="#" onclick="showPage('criterios', this)"><span class="nav-icon">📋</span> Criterios de evaluación</a></li>
+      <li class="subsection"><a href="#" onclick="showPage('rubrica', this)"><span class="nav-icon">📊</span> Rúbrica analítica</a></li>
+      <li class="subsection"><a href="#" onclick="showPage('cotejo', this)"><span class="nav-icon">✅</span> Lista de cotejo (T4)</a></li>
+      <li class="subsection"><a href="#" onclick="showPage('autoevaluacion', this)"><span class="nav-icon">🪞</span> Autoevaluación (T3)</a></li>
+
+      <li class="section-label">Docente</li>
+      <li><a href="#" onclick="showPage('guia', this)"><span class="nav-icon">📖</span> Guía didáctica</a></li>
+      <li><a href="#" onclick="showPage('creditos', this)"><span class="nav-icon">⚖️</span> Créditos</a></li>
+    </ul>
+  </nav>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main id="main">
+
+  <!-- ══════════════════════════════════════ PORTADA -->
+  <div class="page active" id="page-portada">
+    <div class="hero">
+      <div class="hero-tag">Situación de Aprendizaje · Módulo 1508</div>
+      <h1>Ojos en<br><span>el cielo</span></h1>
+      <p class="hero-desc">Uso de drones e inteligencia artificial en la búsqueda de personas desaparecidas. Aprendemos a usar la tecnología más avanzada… y a no depender de ella cuando falla.</p>
+      <div class="hero-meta">
+        <div class="hero-chip">🎓 2º GM Emergencias y Protección Civil</div>
+        <div class="hero-chip">📚 Módulo 1508</div>
+        <div class="hero-chip">🗓️ 3er trimestre · 24 horas</div>
+        <div class="hero-chip">🏫 Córdoba</div>
+      </div>
+    </div>
+
+    <div class="content">
+      <h2>Bienvenida al proyecto</h2>
+      <p class="lead">Esta situación de aprendizaje te preparará para coordinar operativos de búsqueda y rescate con tecnología de vanguardia, y también para liderar cuando esa tecnología te falla en el momento más crítico.</p>
+
+      <p>En tu futuro profesional como técnico o técnica de emergencias, los drones y los programas de inteligencia artificial serán herramientas cotidianas. Pero la tecnología puede fallar. Una señal GPS perdida, un mapa que no carga, una IA que se equivoca… En esos momentos, lo que marca la diferencia es tu formación y tu capacidad de reacción.</p>
+
+      <p>En este proyecto aprenderás a <strong>organizar dispositivos de búsqueda con drones y software de detección de víctimas</strong>, pero también a <strong>trabajar analógicamente cuando el sistema falle</strong> — porque en un rescate real, no puedes esperar a que el servidor vuelva.</p>
+
+      <div class="card-grid">
+        <div class="card fade-in">
+          <div class="card-icon">🛸</div>
+          <h4>Tecnología real</h4>
+          <p>Drones, OruxMaps, Google Earth, Enaire y herramientas de IA como ChatGPT y Perplexity.</p>
+        </div>
+        <div class="card accent fade-in">
+          <div class="card-icon">🗺️</div>
+          <h4>Terreno real</h4>
+          <p>Prácticas en la finca de la Diputación de Córdoba. Mapas en papel siempre sobre la mesa.</p>
+        </div>
+        <div class="card success fade-in">
+          <div class="card-icon">🤝</div>
+          <h4>Trabajo en equipo</h4>
+          <p>Equipos de 4, parejas e individual según la tarea. Como en una emergencia real.</p>
+        </div>
+        <div class="card fade-in">
+          <div class="card-icon">🧠</div>
+          <h4>Pensamiento crítico</h4>
+          <p>La IA se equivocará a propósito. Tú decides cuándo fiarte y cuándo corregirla.</p>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>📌 Nota importante sobre la edad mínima para drones</strong>
+        <p>La edad mínima legal para pilotar drones en categoría "abierta" en España es <strong>16 años</strong>. Por eso este proyecto está dirigido a 2º de Grado Medio, donde todo el alumnado cumple ese requisito.</p>
+      </div>
+
+      <h3>El contexto: ¿por qué este proyecto?</h3>
+      <p>En prácticas anteriores observamos que el alumnado depende casi al 100% de que el servidor funcione. Los jóvenes de hoy en día tienen una relación compleja con la tecnología: la dominan… pero se bloquean cuando falla. En emergencias, ese bloqueo puede costar una vida.</p>
+      <p>Con "Ojos en el cielo" diseñamos situaciones controladas donde el sistema falla a propósito, para que aprendas a <strong>gestionar la incertidumbre</strong>, diseñar planes de contingencia analógicos y volver a usar la tecnología en cuanto esté disponible.</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ ALUMNADO: EL PROYECTO -->
+  <div class="page" id="page-alumnado-intro">
+    <div class="hero" style="padding:60px;">
+      <div class="hero-tag">Para el alumnado</div>
+      <h1>El <span>proyecto</span></h1>
+      <p class="hero-desc">Todo lo que necesitas saber antes de empezar: qué vas a hacer, cómo, con quién y para qué.</p>
+    </div>
+    <div class="content">
+      <h2>¿Qué vamos a hacer?</h2>
+      <p class="lead">Organizarás dispositivos de búsqueda de personas utilizando drones y software de detección por IA. Y cuando el sistema falle (¡y fallará!), sabrás exactamente qué hacer.</p>
+
+      <h3>Las 5 tareas del proyecto</h3>
+      <div class="task-list">
+
+        <div class="task-card fade-in">
+          <div class="task-num" style="background:#1a3a5c;">T1</div>
+          <div class="task-body">
+            <h4>Analizar la normativa de seguridad aérea</h4>
+            <p>Investigarás la normativa vigente sobre el uso de drones en operaciones de búsqueda y rescate en España. Identificarás las zonas de operación permitidas y los procedimientos de coordinación con otros servicios. Publicaréis los resultados en Padlet o Symbaloo.</p>
+            <div class="task-pills">
+              <span class="pill pill-gray">👥 Equipos de 4</span>
+              <span class="pill pill-blue">🕐 2 sesiones</span>
+              <span class="pill pill-purple">🛠 Padlet · Symbaloo</span>
+              <span class="pill pill-orange">RA1 · a, b, h</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="task-card fade-in">
+          <div class="task-num" style="background:#2563a8;">T2</div>
+          <div class="task-body">
+            <h4>Planificación cartográfica del operativo</h4>
+            <p>En parejas, delimitaréis zonas de búsqueda sobre un mapa real utilizando Google Earth y Enaire. Marcaréis hitos geográficos, estableceréis procedimientos de comunicación y definiréis las zonas rastreadas. Aprenderéis a hacerlo también en papel.</p>
+            <div class="task-pills">
+              <span class="pill pill-gray">👫 Parejas</span>
+              <span class="pill pill-blue">🕐 3 sesiones</span>
+              <span class="pill pill-purple">🛠 Google Earth · Enaire</span>
+              <span class="pill pill-orange">RA1 · b, d, h</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="task-card fade-in">
+          <div class="task-num" style="background:#e85d04;">T3</div>
+          <div class="task-body">
+            <h4>Simulación de la hipótesis con IA</h4>
+            <p>Antes de llegar al escenario, formularéis una hipótesis de intervención usando ChatGPT o Perplexity. La clave: tendréis que <strong>cuestionar</strong> lo que la IA os diga, corregir sus errores y justificar vuestras decisiones con criterio técnico propio.</p>
+            <div class="task-pills">
+              <span class="pill pill-gray">👥 Equipos de 4</span>
+              <span class="pill pill-blue">🕐 2 sesiones</span>
+              <span class="pill pill-purple">🛠 ChatGPT · Perplexity</span>
+              <span class="pill pill-orange">RA2-3-4-5 · criterio a</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="task-card fade-in">
+          <div class="task-num" style="background:#854f0b;">T4</div>
+          <div class="task-body">
+            <h4>Navegación táctica en el terreno</h4>
+            <p>¡Al campo! De forma individual, navegarás por el terreno real de la finca usando OruxMaps. Identificarás hitos geográficos, delimitarás zonas de búsqueda y tomarás decisiones en tiempo real valorando la orografía y las condiciones meteorológicas.</p>
+            <div class="task-pills">
+              <span class="pill pill-gray">🙋 Individual</span>
+              <span class="pill pill-blue">🕐 2 sesiones</span>
+              <span class="pill pill-purple">🛠 OruxMaps</span>
+              <span class="pill pill-orange">RA1 · a, b, f / RA5 · b, c</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="task-card fade-in">
+          <div class="task-num" style="background:#444441;">T5</div>
+          <div class="task-body">
+            <h4>Elaboración del informe final</h4>
+            <p>Como cierre del proyecto, elaboraréis un informe en equipo que reconstruya cronológicamente la intervención, analice lo que salió bien y lo que hay que mejorar, y proponga actualizaciones de procedimientos. Lo presentaréis con Canva o Genially.</p>
+            <div class="task-pills">
+              <span class="pill pill-gray">👥 Equipos de 4</span>
+              <span class="pill pill-blue">🕐 3 sesiones</span>
+              <span class="pill pill-purple">🛠 Canva · Genially</span>
+              <span class="pill pill-orange">RA6 · a, c, d, e, f</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="info-box warning">
+        <strong>⚠️ Sobre los fallos tecnológicos</strong>
+        <p>Durante las sesiones, la tecnología fallará. A propósito. No te bloquees: ese es precisamente el aprendizaje más importante. Siempre habrá un plan B analógico disponible.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ PRIVACIDAD Y DERECHOS DIGITALES -->
+  <div class="page" id="page-alumnado-privacidad">
+    <div class="hero" style="padding:60px; background: linear-gradient(135deg, #1e3a5f 0%, #0f2540 100%);">
+      <div class="hero-tag">Formación digital · Tarea 2.3</div>
+      <h1>Tu identidad <span>digital</span></h1>
+      <p class="hero-desc">Como futuro profesional de emergencias, manejarás datos sensibles de víctimas, coordinarás comunicaciones críticas y usarás tecnología avanzada. Conocer tus derechos y responsabilidades digitales es parte esencial de tu perfil profesional.</p>
+    </div>
+    <div class="content">
+      <h2>Protección de datos y derechos digitales</h2>
+      <p class="lead">En este proyecto usarás drones con cámara, mapas de geolocalización y herramientas de IA. Toda esta tecnología implica responsabilidades legales y éticas que debes conocer.</p>
+
+      <div class="card-grid">
+        <div class="card fade-in">
+          <div class="card-icon">🔒</div>
+          <h4>Protege tus datos personales</h4>
+          <p>No compartas contraseñas. Usa claves seguras (mínimo 8 caracteres). No publiques datos personales. Cierra sesión en dispositivos compartidos del aula.</p>
+        </div>
+        <div class="card accent fade-in">
+          <div class="card-icon">👁️</div>
+          <h4>Huella digital profesional</h4>
+          <p>Todo lo que hagas online queda registrado. Piensa antes de publicar. Tu imagen profesional empieza hoy.</p>
+        </div>
+        <div class="card success fade-in">
+          <div class="card-icon">⚖️</div>
+          <h4>Tus derechos digitales</h4>
+          <p>Tienes derecho a la privacidad, a la protección de datos, a no sufrir acoso online y a la desconexión digital.</p>
+        </div>
+      </div>
+
+      <h3>En el contexto de emergencias: responsabilidades específicas</h3>
+
+      <div class="info-box">
+        <strong>📷 Imágenes captadas por drones</strong>
+        <p>Las imágenes y vídeos capturados durante un operativo pueden contener datos personales de víctimas. Deben tratarse conforme al <strong>RGPD (Reglamento General de Protección de Datos)</strong> y solo usarse para los fines del operativo. Su difusión no autorizada es una infracción grave.</p>
+      </div>
+
+      <div class="info-box warning">
+        <strong>🤖 IA y datos de víctimas</strong>
+        <p>Cuando uses herramientas de IA como ChatGPT para formular hipótesis de intervención, <strong>nunca introduzcas datos personales reales de víctimas</strong>. Usa siempre datos ficcionalizados o anonimizados.</p>
+      </div>
+
+      <div class="info-box success">
+        <strong>📍 Geolocalización y privacidad</strong>
+        <p>Los mapas de geolocalización y los registros de OruxMaps generan datos de ubicación. Estos datos pueden estar protegidos. Aprende a distinguir cuándo necesitas consentimiento y cuándo operas en el marco legal de una emergencia.</p>
+      </div>
+
+      <h3>Riesgos digitales que debes conocer</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Riesgo</th><th>En qué consiste</th><th>Cómo protegerte</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Phishing</strong></td><td>Intentos de robo de datos mediante correos o webs falsas</td><td>Verifica siempre la URL. No hagas clic en enlaces sospechosos.</td></tr>
+            <tr><td><strong>Suplantación de identidad</strong></td><td>Alguien se hace pasar por ti o por un servicio oficial</td><td>Usa autenticación en dos pasos. Nunca compartas credenciales.</td></tr>
+            <tr><td><strong>Fake news</strong></td><td>Información falsa que puede afectar a un operativo</td><td>Contrasta siempre con fuentes oficiales. La IA también puede generar fake news.</td></tr>
+            <tr><td><strong>Ciberacoso</strong></td><td>Insultos, amenazas o acoso en entornos digitales</td><td>Documenta, bloquea y reporta. Pide ayuda.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box">
+        <strong>📚 Normativa de referencia</strong>
+        <p>RGPD (Reglamento UE 2016/679) · Ley Orgánica 3/2018 (LOPDGDD) · Real Decreto 1060/2015 (regulación de drones) · Reglamento de Ejecución (UE) 2019/947 (operaciones con UAS)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ PRODUCTO FINAL ALUMNADO -->
+  <div class="page" id="page-alumnado-producto">
+    <div class="hero" style="padding:60px; background: linear-gradient(135deg, #2d6a4f 0%, #1b4332 100%);">
+      <div class="hero-tag">Tu entregable final · Tarea 4.1</div>
+      <h1>Tu producto <span>final</span></h1>
+      <p class="hero-desc">El informe de evaluación del operativo es el producto final que demuestra todo lo aprendido durante el proyecto.</p>
+    </div>
+    <div class="content">
+      <h2>¿Qué debes entregar?</h2>
+      <p class="lead">Al finalizar el proyecto, cada equipo presentará un <strong>Informe de Evaluación del Operativo</strong> que reconstruya y analice toda la intervención realizada.</p>
+
+      <h3>Formato</h3>
+      <div class="card-grid">
+        <div class="card fade-in">
+          <div class="card-icon">🎨</div>
+          <h4>Canva o Genially</h4>
+          <p>Presentación visual interactiva, exportable en PDF o enlace público.</p>
+        </div>
+        <div class="card fade-in">
+          <div class="card-icon">👥</div>
+          <h4>Equipo de 4</h4>
+          <p>Trabajo grupal con aportaciones diferenciadas y visibles de cada miembro.</p>
+        </div>
+        <div class="card fade-in">
+          <div class="card-icon">🕐</div>
+          <h4>3 sesiones</h4>
+          <p>Tiempo en clase para elaborar, revisar y finalizar el informe.</p>
+        </div>
+      </div>
+
+      <h3>Contenido mínimo obligatorio</h3>
+      <ul class="checklist">
+        <li><div class="check-box"></div>Reconstrucción cronológica completa de la intervención (¿qué hizo cada miembro del equipo y cuándo?)</li>
+        <li><div class="check-box"></div>Análisis de al menos 3 aspectos positivos con argumentación técnica</li>
+        <li><div class="check-box"></div>Análisis de al menos 3 aspectos negativos o áreas de mejora con argumentación técnica</li>
+        <li><div class="check-box"></div>Propuestas concretas y viables de actualización de procedimientos</li>
+        <li><div class="check-box"></div>Reflexión sobre el uso de la IA: ¿cuándo fue útil? ¿cuándo falló? ¿cómo lo corregistéis?</li>
+        <li><div class="check-box"></div>Conclusión sobre la gestión del fallo tecnológico: ¿qué haríais diferente?</li>
+      </ul>
+
+      <h3>Criterios de evaluación (T5)</h3>
+      <p>Este producto se evaluará con la <strong>Rúbrica analítica</strong> (Bloque 3). Consulta la sección de Evaluación para conocer exactamente qué se valora en cada apartado.</p>
+
+      <div class="info-box success">
+        <strong>💡 Consejo</strong>
+        <p>El informe más valioso no es el que presenta solo los éxitos, sino el que demuestra que habéis aprendido de los fallos. El análisis crítico riguroso de lo que no funcionó es lo que marca a un buen profesional de las emergencias.</p>
+      </div>
+
+      <h3>Principios DUA aplicados a este proyecto</h3>
+      <div class="dua-grid">
+        <div class="dua-card fade-in">
+          <div class="dua-icon">🖼️</div>
+          <h5>Múltiples medios de representación</h5>
+          <p>Contenidos en texto, vídeo, mapa e infografía. Siempre con alternativa analógica.</p>
+        </div>
+        <div class="dua-card fade-in">
+          <div class="dua-icon">🎯</div>
+          <h5>Múltiples medios de acción</h5>
+          <p>Individual, parejas y equipo. Digital y papel. Oral y escrito.</p>
+        </div>
+        <div class="dua-card fade-in">
+          <div class="dua-icon">❤️</div>
+          <h5>Múltiples medios de motivación</h5>
+          <p>Rol de experto TIC, elección de herramientas, escenarios reales del entorno.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ CURACIÓN DE CONTENIDOS -->
+  <div class="page" id="page-curacion">
+    <div class="hero" style="padding:60px;">
+      <div class="hero-tag">Recursos · Tarea 5.1</div>
+      <h1>Recursos <span>seleccionados</span></h1>
+      <p class="hero-desc">Herramientas y materiales curados para el proyecto, organizados para el profesorado y para el alumnado.</p>
+    </div>
+    <div class="content">
+      <h2>Curación de contenidos</h2>
+      <p class="lead">Todos los recursos han sido seleccionados y verificados específicamente para este módulo. Se han organizado en dos colecciones: una para uso docente y otra para el alumnado.</p>
+
+      <h3>🎓 Para el alumnado</h3>
+      <p>Recursos organizados por tarea y nivel de dificultad, accesibles en Symbaloo:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tarea</th><th>Recurso</th><th>Descripción</th><th>Licencia</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>T1</strong></td>
+              <td><a href="https://www.enaire.es" target="_blank" rel="noopener">ENAIRE — Drones</a></td>
+              <td>Portal oficial para consultar zonas de vuelo permitidas en España</td>
+              <td>Dominio público</td>
+            </tr>
+            <tr>
+              <td><strong>T1</strong></td>
+              <td><a href="https://www.seguridadaerea.gob.es" target="_blank" rel="noopener">AESA — Normativa UAS</a></td>
+              <td>Agencia Estatal de Seguridad Aérea. Normativa vigente sobre drones.</td>
+              <td>Dominio público</td>
+            </tr>
+            <tr>
+              <td><strong>T2</strong></td>
+              <td><a href="https://earth.google.com" target="_blank" rel="noopener">Google Earth Web</a></td>
+              <td>Cartografía satelital para planificación de operativos</td>
+              <td>Uso educativo</td>
+            </tr>
+            <tr>
+              <td><strong>T2</strong></td>
+              <td><a href="https://www.ign.es/iberpix/visor/" target="_blank" rel="noopener">Iberpix — IGN</a></td>
+              <td>Visor cartográfico oficial del IGN. Alternativa analógica y digital.</td>
+              <td>CC BY 4.0</td>
+            </tr>
+            <tr>
+              <td><strong>T4</strong></td>
+              <td><a href="https://www.oruxmaps.com" target="_blank" rel="noopener">OruxMaps</a></td>
+              <td>App de navegación offline para Android. Descarga los mapas en casa.</td>
+              <td>Freeware</td>
+            </tr>
+            <tr>
+              <td><strong>T3</strong></td>
+              <td><a href="https://chat.openai.com" target="_blank" rel="noopener">ChatGPT</a></td>
+              <td>Para formular hipótesis de intervención. Úsalo críticamente.</td>
+              <td>Uso educativo</td>
+            </tr>
+            <tr>
+              <td><strong>T3</strong></td>
+              <td><a href="https://www.perplexity.ai" target="_blank" rel="noopener">Perplexity AI</a></td>
+              <td>IA con referencias. Permite contrastar y verificar la información.</td>
+              <td>Uso educativo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>📖 Para el profesorado</h3>
+      <p>Marco normativo, documentación técnica y recursos de apoyo para la gestión del aula:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Ámbito</th><th>Recurso</th><th>Descripción</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Normativa</strong></td>
+              <td>Reglamento UE 2019/947</td>
+              <td>Operaciones con sistemas de aeronaves no tripuladas en el espacio aéreo común</td>
+            </tr>
+            <tr>
+              <td><strong>Normativa</strong></td>
+              <td>Real Decreto 1036/2017</td>
+              <td>Regulación de la utilización civil de las aeronaves pilotadas por control remoto</td>
+            </tr>
+            <tr>
+              <td><strong>Didáctica</strong></td>
+              <td>Proyecto EDIA — CEDEC</td>
+              <td>Situaciones de aprendizaje con metodologías activas para FP</td>
+            </tr>
+            <tr>
+              <td><strong>DUA</strong></td>
+              <td>CAST — UDL Guidelines</td>
+              <td>Pautas para el Diseño Universal para el Aprendizaje</td>
+            </tr>
+            <tr>
+              <td><strong>IA educativa</strong></td>
+              <td>INTEF — IA en el aula</td>
+              <td>Recursos para el uso crítico de la inteligencia artificial en FP</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box">
+        <strong>ℹ️ Sobre la autoría y licencias</strong>
+        <p>Todos los recursos enlazados respetan derechos de autor. Las imágenes propias del proyecto están bajo licencia <strong>CC BY-SA 4.0</strong>. Las herramientas externas se usan en su modalidad educativa gratuita. Los datos y capturas del terreno son de elaboración propia.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ LÍNEA TEMPORAL -->
+  <div class="page" id="page-timeline">
+    <div class="hero" style="padding:60px;">
+      <div class="hero-tag">Secuencia didáctica · Tarea 7.1</div>
+      <h1>Línea <span>temporal</span></h1>
+      <p class="hero-desc">Las 5 tareas del proyecto distribuidas en 12 sesiones. Haz clic en cada tarea para explorar sus detalles.</p>
+    </div>
+    <div class="content">
+      <h2>Secuencia de tareas</h2>
+      <p>El proyecto se desarrolla durante el 3er trimestre en 12 sesiones distribuidas en 4 días de prácticas (6h por día) en la finca agropecuaria de la Diputación de Córdoba.</p>
+
+      <div class="timeline-frame">
+        <!-- Inline timeline from Tarea 7.1 -->
+        <div style="padding: 20px 24px 24px;">
+          <p style="font-size: 12px; color: #6b6560; margin: 0 0 16px;">Módulo 1508 · Total: 12 sesiones</p>
+
+          <div style="background:#fff; border:0.5px solid #d4cfc8; border-radius:10px; padding:14px 16px; margin-bottom:0;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <div style="width:28px;height:28px;border-radius:50%;background:#E1F5EE;color:#0F6E56;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0;">T1</div>
+              <strong style="font-size:14px;color:#1c1917;">Analizar la normativa de seguridad aérea</strong>
+            </div>
+            <p style="font-size:12px;color:#6b6560;margin:0 0 8px;line-height:1.5;">RA1 · criterios a, b, h — Espacio de intervención, zonas de operación y coordinación con otros servicios. Normativa de drones en emergencias.</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <span style="display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px;background:#F1EFE8;color:#5F5E5A;">Equipos de 4</span>
+              <span style="display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px;background:#E1F5EE;color:#0F6E56;">2 sesiones</span>
+              <span style="display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px;background:#EEEDFE;color:#534AB7;">Padlet · Symbaloo</span>
+            </div>
+            <div style="display:flex;gap:4px;margin-top:8px;">
+              <div style="width:20px;height:6px;border-radius:3px;background:#1D9E75;"></div>
+              <div style="width:20px;height:6px;border-radius:3px;background:#1D9E75;"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:center;height:28px;"><div style="width:2px;height:100%;background:#d4cfc8;margin:0 auto;"></div></div>
+
+          <div style="background:#fff;border:0.5px solid #d4cfc8;border-radius:10px;padding:14px 16px;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <div style="width:28px;height:28px;border-radius:50%;background:#EEEDFE;color:#534AB7;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0;">T2</div>
+              <strong style="font-size:14px;color:#1c1917;">Planificación cartográfica del operativo</strong>
+            </div>
+            <p style="font-size:12px;color:#6b6560;margin:0 0 8px;line-height:1.5;">RA1 · criterios b, d, h — Zonas de búsqueda sobre mapa, hitos geográficos, balizamiento y procedimientos de comunicación.</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span style="display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px;background:#F1EFE8;color:#5F5E5A;">Parejas</span>
+              <span style="display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px;background:#E1F5EE;color:#0F6E56;">3 sesiones</span>
+              <span style="display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px;background:#EEEDFE;color:#534AB7;">Google Earth · Enaire</span>
+            </div>
+            <div style="display:flex;gap:4px;margin-top:8px;">
+              <div style="width:20px;height:6px;border-radius:3px;background:#7F77DD;"></div>
+              <div style="width:20px;height:6px;border-radius:3px;background:#7F77DD;"></div>
+              <div style="width:20px;height:6px;border-radius:3px;background:#7F77DD;"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:center;height:28px;"><div style="width:2px;height:100%;background:#d4cfc8;margin:0 auto;"></div></div>
+
+          <div style="background:#fff;border:0.5px solid #d4cfc8;border-radius:10px;padding:14px 16px;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <div style="width:28px;height:28px;border-radius:50%;background:#FAECE7;color:#993C1D;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0;">T3</div>
+              <strong style="font-size:14px;color:#1c1917;">Simulación de la hipótesis con IA</strong>
+            </div>
+            <p style="font-size:12px;color:#6b6560;margin:0 0 8px;line-height:1.5;">RA2-3-4-5 · criterio a — Formula hipótesis de intervención previa al escenario. Uso crítico y justificado de herramientas de IA.</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span style="display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px;background:#F1EFE8;color:#5F5E5A;">Equipos de 4</span>
+              <span style="display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px;background:#E1F5EE;color:#0F6E56;">2 sesiones</span>
+              <span style="display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px;background:#EEEDFE;color:#534AB7;">ChatGPT · Perplexity</span>
+            </div>
+            <div style="display:flex;gap:4px;margin-top:8px;">
+              <div style="width:20px;height:6px;border-radius:3px;background:#D85A30;"></div>
+              <div style="width:20px;height:6px;border-radius:3px;background:#D85A30;"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:center;height:28px;"><div style="width:2px;height:100%;background:#d4cfc8;margin:0 auto;"></div></div>
+
+          <div style="background:#fff;border:0.5px solid #d4cfc8;border-radius:10px;padding:14px 16px;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <div style="width:28px;height:28px;border-radius:50%;background:#FAEEDA;color:#854F0B;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0;">T4</div>
+              <strong style="font-size:14px;color:#1c1917;">Navegación táctica en el terreno</strong>
+            </div>
+            <p style="font-size:12px;color:#6b6560;margin:0 0 8px;line-height:1.5;">RA1 · criterios a, b, f / RA5 · criterios b, c — Orografía, condiciones meteorológicas, identificación in situ y delimitación de zonas.</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span style="display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px;background:#F1EFE8;color:#5F5E5A;">Individual</span>
+              <span style="display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px;background:#E1F5EE;color:#0F6E56;">2 sesiones</span>
+              <span style="display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px;background:#EEEDFE;color:#534AB7;">OruxMaps</span>
+            </div>
+            <div style="display:flex;gap:4px;margin-top:8px;">
+              <div style="width:20px;height:6px;border-radius:3px;background:#BA7517;"></div>
+              <div style="width:20px;height:6px;border-radius:3px;background:#BA7517;"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:center;height:28px;"><div style="width:2px;height:100%;background:#d4cfc8;margin:0 auto;"></div></div>
+
+          <div style="background:#fff;border:0.5px solid #d4cfc8;border-radius:10px;padding:14px 16px;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <div style="width:28px;height:28px;border-radius:50%;background:#F1EFE8;color:#444441;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0;">T5</div>
+              <strong style="font-size:14px;color:#1c1917;">Elaboración del informe final</strong>
+            </div>
+            <p style="font-size:12px;color:#6b6560;margin:0 0 8px;line-height:1.5;">RA6 · criterios a, c, d, e, f — Evaluación de la intervención, reconstrucción cronológica, análisis de mejoras y propuestas de actualización.</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span style="display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px;background:#F1EFE8;color:#5F5E5A;">Equipos de 4</span>
+              <span style="display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px;background:#E1F5EE;color:#0F6E56;">3 sesiones</span>
+              <span style="display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px;background:#EEEDFE;color:#534AB7;">Canva · Genially</span>
+            </div>
+            <div style="display:flex;gap:4px;margin-top:8px;">
+              <div style="width:20px;height:6px;border-radius:3px;background:#888780;"></div>
+              <div style="width:20px;height:6px;border-radius:3px;background:#888780;"></div>
+              <div style="width:20px;height:6px;border-radius:3px;background:#888780;"></div>
+            </div>
+          </div>
+
+          <div style="margin-top:20px;padding:10px 14px;background:#f5f3ef;border-radius:8px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;">
+            <span style="font-size:12px;color:#6b6560;font-weight:600;">Total: <strong style="color:#0F6E56;">12 sesiones</strong></span>
+            <span style="font-size:12px;color:#6b6560;">|</span>
+            <span style="font-size:12px;color:#6b6560;">Individual · Parejas · Equipos de 4</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ CRITERIOS DE EVALUACIÓN -->
+  <div class="page" id="page-criterios">
+    <div class="hero" style="padding:60px;">
+      <div class="hero-tag">Evaluación · Tarea 6.1</div>
+      <h1>Criterios de <span>evaluación</span></h1>
+      <p class="hero-desc">Cada tarea está vinculada a Resultados de Aprendizaje y criterios de evaluación del Módulo 1508.</p>
+    </div>
+    <div class="content">
+      <h2>Tabla de criterios</h2>
+      <p class="lead">Conocer los criterios de evaluación antes de empezar es la mejor estrategia para tener éxito. Aquí tienes exactamente qué se va a evaluar en cada tarea.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tarea</th><th>Criterio de Evaluación</th><th>Agrup.</th><th>Tiempo</th><th>Herramienta</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>T1 — Normativa aérea</strong></td>
+              <td><strong>RA1 · a, b, h</strong> — Define el espacio de intervención, determina zonas de operación e identifica los procedimientos de coordinación con otros servicios, aplicando la normativa vigente sobre uso de drones en operaciones de búsqueda y rescate.</td>
+              <td>Eq. 4</td>
+              <td>2 ses.</td>
+              <td>Padlet · Symbaloo</td>
+            </tr>
+            <tr>
+              <td><strong>T2 — Cartografía</strong></td>
+              <td><strong>RA1 · b, d, h</strong> — Determina zonas de búsqueda acotando el radio de localización, ubica segmentos sobre el mapa a partir de hitos geográficos del entorno y establece procedimientos de comunicación y marcación de zonas rastreadas.</td>
+              <td>Parejas</td>
+              <td>3 ses.</td>
+              <td>Google Earth · Enaire</td>
+            </tr>
+            <tr>
+              <td><strong>T3 — Hipótesis IA</strong></td>
+              <td><strong>RA2-3-4-5 · criterio a</strong> — Formula una hipótesis de intervención previa a la llegada al escenario, valorando información del centro de coordinación, características del territorio y experiencia en siniestros similares, usando herramientas de IA de forma crítica y justificada.</td>
+              <td>Eq. 4</td>
+              <td>2 ses.</td>
+              <td>ChatGPT · Perplexity</td>
+            </tr>
+            <tr>
+              <td><strong>T4 — Navegación</strong></td>
+              <td><strong>RA1 · a, b, f / RA5 · b, c</strong> — Identifica in situ necesidades de medios y recursos, planifica itinerarios de acceso valorando orografía, condiciones meteorológicas y características del entorno, y delimita zonas de operación sobre el terreno real.</td>
+              <td>Individual</td>
+              <td>2 ses.</td>
+              <td>OruxMaps</td>
+            </tr>
+            <tr>
+              <td><strong>T5 — Informe final</strong></td>
+              <td><strong>RA6 · a, c, d, e, f</strong> — Organiza sesiones de evaluación reconstruyendo cronológicamente la intervención, analiza aspectos positivos y negativos, formula objetivos de mejora técnica e incorpora propuestas de actualización de procedimientos.</td>
+              <td>Eq. 4</td>
+              <td>3 ses.</td>
+              <td>Canva · Genially</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Protocolo ante problemas técnicos</h3>
+      <div class="card-grid">
+        <div class="card fade-in">
+          <div class="card-icon">🛡️</div>
+          <h4>Prevención</h4>
+          <p>Herramientas offline como OruxMaps con cartografía descargada previamente en el centro.</p>
+        </div>
+        <div class="card accent fade-in">
+          <div class="card-icon">💻</div>
+          <h4>Experto TIC</h4>
+          <p>Cada equipo designa un alumno/a con más experiencia digital para resolver incidencias menores.</p>
+        </div>
+        <div class="card success fade-in">
+          <div class="card-icon">🗺️</div>
+          <h4>Plan analógico</h4>
+          <p>Mapas del IGN impresos, brújulas y protocolos en papel. Si todo falla: "a la antigua".</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ RÚBRICA -->
+  <div class="page" id="page-rubrica">
+    <div class="hero" style="padding:60px;">
+      <div class="hero-tag">Instrumento 1 · Tarea 8.1</div>
+      <h1>Rúbrica <span>analítica</span></h1>
+      <p class="hero-desc">Para las tareas grupales T1, T2, T3 y T5. Puntuación máxima: 32 puntos. Mínimo para superar: 16 puntos (50%).</p>
+    </div>
+    <div class="content">
+      <h2>Rúbrica analítica</h2>
+      <p class="lead">La rúbrica analítica permite conocer exactamente en qué dimensiones has alcanzado los objetivos y qué necesitas mejorar. Se aplica a T1, T2, T3 y T5.</p>
+
+      <h3>Bloque 1: Planificación y análisis del operativo (T1 y T2)</h3>
+      <div class="table-wrap">
+        <table class="rubric-table">
+          <thead>
+            <tr><th>Criterio</th><th>Excelente (4)</th><th>Bien (3)</th><th>Suficiente (2)</th><th>Insuficiente (1)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1.1 Normativa aérea</strong></td>
+              <td class="ex">Identifica toda la normativa relevante, la aplica correctamente y justifica las restricciones con criterio técnico</td>
+              <td class="bien">Identifica la normativa principal y la aplica con alguna imprecisión menor</td>
+              <td class="suf">Identifica la normativa de forma básica, pero con errores o sin justificación</td>
+              <td class="ins">No identifica la normativa o la aplica de forma incorrecta</td>
+            </tr>
+            <tr>
+              <td><strong>1.2 Cartografía</strong></td>
+              <td class="ex">Zonas perfectamente delimitadas, justificadas con hitos geográficos y priorizadas según el protocolo</td>
+              <td class="bien">Zonas bien delimitadas con alguna laguna en la justificación</td>
+              <td class="suf">Zonas delimitadas pero sin criterio técnico claro ni uso de hitos</td>
+              <td class="ins">No delimita zonas o lo hace sin ninguna referencia técnica</td>
+            </tr>
+            <tr>
+              <td><strong>1.3 Coordinación</strong></td>
+              <td class="ex">Define canales y procedimientos de coordinación con todos los servicios intervinientes y justifica cada decisión</td>
+              <td class="bien">Define la mayoría de procedimientos con alguna omisión</td>
+              <td class="suf">Menciona la coordinación pero sin concretar procedimientos</td>
+              <td class="ins">No contempla la coordinación con otros servicios</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Bloque 2: Hipótesis de cobertura con IA (T3)</h3>
+      <div class="table-wrap">
+        <table class="rubric-table">
+          <thead>
+            <tr><th>Criterio</th><th>Excelente (4)</th><th>Bien (3)</th><th>Suficiente (2)</th><th>Insuficiente (1)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>2.1 Calidad de la hipótesis</strong></td>
+              <td class="ex">Hipótesis completa, con todos los elementos (tipo suceso, población, recursos, organización) y realista</td>
+              <td class="bien">Hipótesis correcta pero le faltan uno o dos elementos relevantes</td>
+              <td class="suf">Hipótesis incompleta o con imprecisiones notables</td>
+              <td class="ins">Hipótesis errónea o que no responde a los criterios del módulo</td>
+            </tr>
+            <tr>
+              <td><strong>2.2 Uso crítico de la IA</strong></td>
+              <td class="ex">Cuestiona sistemáticamente las respuestas de la IA, las contrasta con criterio técnico propio y justifica los ajustes</td>
+              <td class="bien">Cuestiona algunas respuestas pero acepta otras sin contrastar</td>
+              <td class="suf">Usa la IA sin cuestionarla pero muestra conciencia de sus limitaciones</td>
+              <td class="ins">Copia la respuesta de la IA sin ninguna evaluación crítica</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Bloque 3: Informe final de evaluación (T5)</h3>
+      <div class="table-wrap">
+        <table class="rubric-table">
+          <thead>
+            <tr><th>Criterio</th><th>Excelente (4)</th><th>Bien (3)</th><th>Suficiente (2)</th><th>Insuficiente (1)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>3.1 Reconstrucción cronológica</strong></td>
+              <td class="ex">Reconstrucción completa, ordenada y con participación diferenciada de cada miembro</td>
+              <td class="bien">Correcta con alguna laguna temporal o de atribución</td>
+              <td class="suf">Parcial o mezcla fases sin orden claro</td>
+              <td class="ins">No hay reconstrucción o es incoherente</td>
+            </tr>
+            <tr>
+              <td><strong>3.2 Análisis positivos/negativos</strong></td>
+              <td class="ex">Analiza en profundidad mínimo 3 aspectos positivos y 3 negativos con argumentación técnica sólida</td>
+              <td class="bien">Analiza aspectos con argumentación superficial</td>
+              <td class="suf">Menciona aspectos sin analizarlos ni argumentarlos</td>
+              <td class="ins">No identifica aspectos de mejora o son triviales</td>
+            </tr>
+            <tr>
+              <td><strong>3.3 Propuestas de mejora</strong></td>
+              <td class="ex">Propuestas concretas, viables y fundamentadas en los RA del módulo</td>
+              <td class="bien">Propuestas aceptables pero poco concretas o justificadas</td>
+              <td class="suf">Propuestas vagas o no relacionadas con los contenidos del módulo</td>
+              <td class="ins">No formula propuestas o son inadecuadas</td>
+            </tr>
+            <tr>
+              <td><strong>3.4 Calidad comunicativa</strong></td>
+              <td class="ex">Estructura clara, lenguaje técnico preciso, sin errores y presentación cuidada</td>
+              <td class="bien">Buena estructura con alguna imprecisión en lenguaje o formato</td>
+              <td class="suf">Estructura mejorable y lenguaje poco técnico</td>
+              <td class="ins">Documento desordenado con errores graves o lenguaje inadecuado</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box success">
+        <strong>📊 Puntuación</strong>
+        <p>Máximo: <strong>32 puntos</strong> (8 criterios × 4 puntos) · Mínimo para superar: <strong>16 puntos (50%)</strong> · Cada bloque se pondera según el peso de la tarea.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ LISTA DE COTEJO -->
+  <div class="page" id="page-cotejo">
+    <div class="hero" style="padding:60px;">
+      <div class="hero-tag">Instrumento 2 · Tarea 8.1</div>
+      <h1>Lista de <span>cotejo</span></h1>
+      <p class="hero-desc">Evaluación individual para la Tarea 4 — Navegación táctica en el terreno. RA1 crit. a,b,f / RA5 crit. b,c.</p>
+    </div>
+    <div class="content">
+      <h2>Lista de cotejo — T4</h2>
+      <p class="lead">La observación directa en campo permite registrar si realizas o no cada acción clave durante la navegación. Mínimo para superar: 9 de 12 ítems (75%).</p>
+
+      <div class="info-box">
+        <strong>ℹ️ Cómo funciona</strong>
+        <p>La docente observa directamente durante la sesión de campo y marca cada ítem en tiempo real. Puede complementarse con grabación de audio o vídeo para revisar en caso de duda. Los ítems no superados se devuelven con indicaciones concretas de mejora.</p>
+      </div>
+
+      <h3>Bloque A: Preparación y llegada al terreno</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nº</th><th>Indicador observable</th><th>SÍ</th><th>NO</th><th>Obs.</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Configura OruxMaps correctamente antes de iniciar la navegación (capas, GPS activo, mapa cargado)</td><td>☐</td><td>☐</td><td></td></tr>
+            <tr><td>2</td><td>Identifica correctamente los hitos geográficos del mapa previo al desplazamiento</td><td>☐</td><td>☐</td><td></td></tr>
+            <tr><td>3</td><td>Valora las condiciones meteorológicas y ajusta la planificación si es necesario</td><td>☐</td><td>☐</td><td></td></tr>
+            <tr><td>4</td><td>Establece un punto de inicio y un objetivo claro en el mapa antes de partir</td><td>☐</td><td>☐</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Bloque B: Navegación autónoma en el terreno</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nº</th><th>Indicador observable</th><th>SÍ</th><th>NO</th><th>Obs.</th></tr></thead>
+          <tbody>
+            <tr><td>5</td><td>Sigue el itinerario planificado sin perderse o justifica las desviaciones con criterio técnico</td><td>☐</td><td>☐</td><td></td></tr>
+            <tr><td>6</td><td>Usa correctamente las funciones de trazado y marcado de puntos en OruxMaps</td><td>☐</td><td>☐</td><td></td></tr>
+            <tr><td>7</td><td>Identifica in situ al menos 3 hitos geográficos relevantes para una operación de búsqueda</td><td>☐</td><td>☐</td><td></td></tr>
+            <tr><td>8</td><td>Delimita sobre el terreno o en el mapa una zona de búsqueda justificando su elección</td><td>☐</td><td>☐</td><td></td></tr>
+            <tr><td>9</td><td>Adapta la velocidad y el itinerario a las condiciones reales del terreno</td><td>☐</td><td>☐</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Bloque C: Toma de decisiones y comunicación</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nº</th><th>Indicador observable</th><th>SÍ</th><th>NO</th><th>Obs.</th></tr></thead>
+          <tbody>
+            <tr><td>10</td><td>Identifica necesidades de medios o recursos adicionales que serían necesarios en un operativo real</td><td>☐</td><td>☐</td><td></td></tr>
+            <tr><td>11</td><td>Comunica verbalmente a la docente su evaluación de la zona con terminología técnica correcta</td><td>☐</td><td>☐</td><td></td></tr>
+            <tr><td>12</td><td>Elabora un registro mínimo del recorrido (captura de ruta, notas, marcadores) para documentar la intervención</td><td>☐</td><td>☐</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box success">
+        <strong>📊 Resultado</strong>
+        <p>Ítems superados: ___/12 · Mínimo para superar: <strong>9/12 (75%)</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ AUTOEVALUACIÓN -->
+  <div class="page" id="page-autoevaluacion">
+    <div class="hero" style="padding:60px; background: linear-gradient(135deg, #4c1d95 0%, #2d1b69 100%);">
+      <div class="hero-tag">Instrumento 3 · Tarea 8.1</div>
+      <h1>Cuestionario de <span>autoevaluación</span></h1>
+      <p class="hero-desc">Para completar al finalizar la Tarea 3. Reflexión individual sobre el proceso de uso de la IA. No influye directamente en la nota.</p>
+    </div>
+    <div class="content">
+      <h2>Autoevaluación — T3</h2>
+      <p class="lead">Completa este cuestionario de forma individual y sincera al finalizar la sesión de simulación con IA. Tu reflexión honesta es más valiosa que una puntuación perfecta.</p>
+
+      <div class="info-box">
+        <strong>ℹ️ Objetivo de esta autoevaluación</strong>
+        <p>No se trata de evaluarte en el sentido tradicional. El objetivo es que reflexiones sobre tu propio proceso: ¿usaste la IA críticamente? ¿Detectaste errores? ¿Qué aprendiste? Las respuestas ayudan a la docente a ajustar las próximas sesiones.</p>
+      </div>
+
+      <h3>Bloque A: Sobre la hipótesis que elaboraste</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Afirmación</th><th colspan="5">Valoración (1 = Total desacuerdo · 5 = Total acuerdo)</th></tr></thead>
+          <tbody>
+            <tr><td>1. La hipótesis que formulé recoge correctamente todos los elementos del escenario (tipo de suceso, población afectada, recursos, organización).</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+            <tr><td>2. Fui capaz de ir más allá de la información del centro de coordinación y anticipar posibles imprevistos en el escenario.</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+            <tr><td>3. La hipótesis que formulé es parecida a lo que elaboraría un profesional real en una situación de emergencia.</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Bloque B: Sobre el uso de la inteligencia artificial</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Afirmación</th><th colspan="5">Valoración (1 = Total desacuerdo · 5 = Total acuerdo)</th></tr></thead>
+          <tbody>
+            <tr><td>4. Antes de aceptar la respuesta de la IA, la comparé con mis conocimientos técnicos del módulo.</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+            <tr><td>5. Identifiqué al menos un error o imprecisión en la respuesta que generó la IA y lo corregí o mejoré.</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+            <tr><td>6. Soy capaz de explicar por qué la IA no puede sustituir al juicio técnico de un coordinador o coordinadora de emergencias.</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+            <tr><td>7. La herramienta de IA fue útil para este tipo de tarea y podría usarla en mi futuro profesional de forma crítica.</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Bloque C: Preguntas abiertas</h3>
+      <div style="background:var(--white); border:1px solid var(--border); border-radius:8px; padding:20px; margin-top:12px;">
+        <p style="font-weight:600; margin-bottom:6px;">8. ¿Qué aspecto de la hipótesis te resultó más difícil de formular y por qué?</p>
+        <div style="border:1px solid var(--border); border-radius:4px; min-height:60px; padding:8px; color:var(--text-muted); font-size:13px;">[Espacio para respuesta]</div>
+        <p style="font-weight:600; margin:16px 0 6px;">9. ¿Qué cambios hiciste en la respuesta de la IA y qué criterio técnico usaste para hacerlos?</p>
+        <div style="border:1px solid var(--border); border-radius:4px; min-height:60px; padding:8px; color:var(--text-muted); font-size:13px;">[Espacio para respuesta]</div>
+        <p style="font-weight:600; margin:16px 0 6px;">10. ¿Qué aprendiste sobre la hipótesis de cobertura que no sabías antes de esta tarea?</p>
+        <div style="border:1px solid var(--border); border-radius:4px; min-height:60px; padding:8px; color:var(--text-muted); font-size:13px;">[Espacio para respuesta]</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ GUÍA DIDÁCTICA -->
+  <div class="page" id="page-guia">
+    <div class="hero" style="padding:60px;">
+      <div class="hero-tag">Docente · Guía didáctica</div>
+      <h1>Guía <span>didáctica</span></h1>
+      <p class="hero-desc">Información curricular, metodológica y organizativa para el profesorado que quiera aplicar este proyecto en su aula.</p>
+    </div>
+    <div class="content">
+      <h2>Información curricular</h2>
+
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><td><strong>Módulo</strong></td><td>1508 — Supervisión de la intervención en operaciones de salvamento y rescate</td></tr>
+            <tr><td><strong>Ciclo formativo</strong></td><td>Grado Medio de Emergencias y Protección Civil</td></tr>
+            <tr><td><strong>Curso</strong></td><td>2º (alumnado mayor de 16 años, requisito para drones cat. abierta)</td></tr>
+            <tr><td><strong>Duración</strong></td><td>3er trimestre · 4 días · 6h/día · 24h totales (12 sesiones)</td></tr>
+            <tr><td><strong>Modalidad</strong></td><td>DUAL. Las sesiones son en el aula y en la finca de la Diputación de Córdoba.</td></tr>
+            <tr><td><strong>Idioma</strong></td><td>Castellano</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Competencias específicas trabajadas</h3>
+      <ul>
+        <li>Planificar y organizar dispositivos de búsqueda y rescate integrando medios tecnológicos avanzados.</li>
+        <li>Supervisar la intervención evaluando la efectividad de los procedimientos y proponiendo mejoras.</li>
+        <li>Gestionar situaciones de incertidumbre tecnológica manteniendo la operatividad del equipo.</li>
+        <li>Usar herramientas de inteligencia artificial de forma crítica y fundamentada en el contexto de emergencias.</li>
+        <li>Aplicar la normativa vigente sobre el uso de drones en operaciones de emergencia.</li>
+      </ul>
+
+      <h3>Metodología y principios DUA</h3>
+      <div class="dua-grid">
+        <div class="dua-card fade-in">
+          <div class="dua-icon">🔍</div>
+          <h5>Aprendizaje Basado en Proyectos</h5>
+          <p>Escenario real y auténtico con un reto profesional concreto como hilo conductor.</p>
+        </div>
+        <div class="dua-card fade-in">
+          <div class="dua-icon">🤔</div>
+          <h5>Pensamiento crítico</h5>
+          <p>La IA falla deliberadamente. El alumnado debe detectar el error y actuar.</p>
+        </div>
+        <div class="dua-card fade-in">
+          <div class="dua-icon">♿</div>
+          <h5>Atención a la diversidad</h5>
+          <p>Rol de experto TIC, agrupamientos variables, recursos en múltiples formatos.</p>
+        </div>
+      </div>
+
+      <h3>Recomendaciones para su aplicación</h3>
+      <div class="info-box">
+        <strong>📍 Coordinación con el espacio de prácticas</strong>
+        <p>Contactar con anticipación con la finca para confirmar disponibilidad, condiciones meteorológicas y zonas de vuelo de drones autorizadas. Preparar siempre un plan B de actividad en aula si el tiempo no acompaña.</p>
+      </div>
+      <div class="info-box warning">
+        <strong>🤖 Gestión de los fallos de IA</strong>
+        <p>Los "fallos" de la IA deben estar preparados de antemano por la docente: prompts con respuestas incorrectas previstas, mapas que no cargan, escenarios con datos erróneos. El bloqueo del alumnado ante el fallo es información didáctica valiosa.</p>
+      </div>
+      <div class="info-box success">
+        <strong>✈️ Normativa de drones (actualización)</strong>
+        <p>Verificar antes de cada práctica el estado de las zonas de vuelo en ENAIRE y la vigencia de los registros del operador UAS. La normativa puede cambiar. Siempre volar con el registro activo y la documentación en papel.</p>
+      </div>
+
+      <h3>Tabla resumen: tareas, criterios y evaluación</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tarea</th><th>RA y Criterios</th><th>Instrumento</th><th>Peso</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>T1 — Normativa aérea</td><td>RA1 · a, b, h</td><td>Rúbrica analítica (Bloque 1)</td><td>20%</td></tr>
+            <tr><td>T2 — Cartografía</td><td>RA1 · b, d, h</td><td>Rúbrica analítica (Bloque 1)</td><td>20%</td></tr>
+            <tr><td>T3 — Hipótesis IA</td><td>RA2-3-4-5 · a</td><td>Rúbrica (Bloque 2) + Autoevaluación</td><td>25%</td></tr>
+            <tr><td>T4 — Navegación</td><td>RA1 · a,b,f / RA5 · b,c</td><td>Lista de cotejo</td><td>20%</td></tr>
+            <tr><td>T5 — Informe final</td><td>RA6 · a, c, d, e, f</td><td>Rúbrica analítica (Bloque 3)</td><td>15%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ CRÉDITOS -->
+  <div class="page" id="page-creditos">
+    <div class="hero" style="padding:60px; background: linear-gradient(135deg, #1c1917 0%, #292524 100%);">
+      <div class="hero-tag">Créditos y licencia</div>
+      <h1>Créditos del <span>recurso</span></h1>
+      <p class="hero-desc">Información sobre autoría, licencia y descarga del archivo editable.</p>
+    </div>
+    <div class="content">
+      <h2>Créditos</h2>
+
+      <div class="credits-box">
+        <h3>🚁 Ojos en el cielo</h3>
+        <p><strong style="color:#fff;">Autoría:</strong> Cristina Gómez Montilla</p>
+        <p><strong style="color:#fff;">Centro:</strong> IES / Centro de Formación Profesional · Córdoba, Andalucía</p>
+        <p><strong style="color:#fff;">Módulo:</strong> 1508 — Supervisión de la intervención en operaciones de salvamento y rescate</p>
+        <p><strong style="color:#fff;">Ciclo:</strong> Grado Medio de Emergencias y Protección Civil</p>
+        <p><strong style="color:#fff;">Curso académico:</strong> 2025-2026</p>
+        <p><strong style="color:#fff;">Herramienta de autor:</strong> eXeLearning 3 (software libre — <a href="https://exelearning.net" target="_blank">exelearning.net</a>)</p>
+        <p><strong style="color:#fff;">Descripción:</strong> Situación de aprendizaje para el Módulo 1508 basada en el uso de drones e IA en búsqueda de personas, con énfasis en la gestión de fallos tecnológicos y el trabajo analógico como recurso de contingencia.</p>
+
+        <a href="#" class="license-badge">
+          🔓 Creative Commons BY-SA 4.0 Internacional
+        </a>
+        <br>
+        <a href="#" class="download-btn">
+          ⬇️ Descargar archivo editable (.elpx)
+        </a>
+      </div>
+
+      <h3 style="margin-top:32px;">Sobre la licencia CC BY-SA 4.0</h3>
+      <p>Este recurso educativo abierto se publica bajo licencia <strong>Creative Commons Atribución-CompartirIgual 4.0 Internacional</strong>. Esto significa que puedes:</p>
+      <ul>
+        <li><strong>Compartir</strong> — copiar y redistribuir el material en cualquier medio o formato.</li>
+        <li><strong>Adaptar</strong> — remezclar, transformar y crear a partir del material.</li>
+      </ul>
+      <p>Siempre que se cumplan estas condiciones:</p>
+      <ul>
+        <li><strong>Atribución</strong> — cita a Cristina Gómez Montilla como autora original.</li>
+        <li><strong>CompartirIgual</strong> — si adaptas el material, distribúyelo bajo la misma licencia.</li>
+      </ul>
+
+      <h3>Recursos utilizados y autoría</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Recurso</th><th>Autoría / Fuente</th><th>Licencia</th></tr></thead>
+          <tbody>
+            <tr><td>Contenidos del módulo y tareas</td><td>Cristina Gómez Montilla</td><td>CC BY-SA 4.0</td></tr>
+            <tr><td>Infografía "Identidad Digital"</td><td>Cristina Gómez (elaboración propia)</td><td>CC BY-SA 4.0</td></tr>
+            <tr><td>Línea temporal del módulo</td><td>Cristina Gómez (elaboración propia)</td><td>CC BY-SA 4.0</td></tr>
+            <tr><td>Instrumentos de evaluación</td><td>Cristina Gómez Montilla</td><td>CC BY-SA 4.0</td></tr>
+            <tr><td>Google Fonts (Barlow)</td><td>Tribby Type Co.</td><td>OFL (abierta)</td></tr>
+            <tr><td>Cartografía IGN / Iberpix</td><td>Instituto Geográfico Nacional</td><td>CC BY 4.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box">
+        <strong>📬 Contacto</strong>
+        <p>Para sugerencias, correcciones o colaboraciones en la mejora de este recurso, puedes contactar a través del Aula Virtual de Formación del Profesorado de la Junta de Andalucía.</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  function showPage(id, el) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    if (el) el.classList.add('active');
+    window.scrollTo(0, 0);
+    observeFadeIns();
+    // Close mobile sidebar
+    if (window.innerWidth <= 768) {
+      document.getElementById('sidebar').classList.remove('open');
+    }
+  }
+
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+  }
+
+  function observeFadeIns() {
+    const els = document.querySelectorAll('.fade-in:not(.visible)');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    els.forEach(el => obs.observe(el));
+  }
+
+  observeFadeIns();
+</script>
+</body>
+</html>
